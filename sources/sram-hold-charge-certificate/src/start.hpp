@@ -18,7 +18,7 @@ bool dc(Law& z,B *ini,bool log=true){
         slack=min(slack,d);
     }
  }
- if(log)printf("DC [%.8g,%.8g] [%.8g,%.8g] slack %.7g mA\n",ini[0].lo,ini[0].hi,ini[1].lo,ini[1].hi,slack);
+ if(log)printf("DC [%a,%a] [%a,%a] slack %a mA\n",ini[0].lo,ini[0].hi,ini[1].lo,ini[1].hi,slack);
  return true;
 }
 bool init(Grid& g,B *ini){

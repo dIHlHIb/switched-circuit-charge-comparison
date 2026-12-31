@@ -54,7 +54,7 @@ def main():
             assert ok(t,p) and not ok(t-1,p) and not ok(t,p-1)
             m=margins(cap,w,t,p)
             print("mA",cap,"w",w,"observe",t,"precharge",p,
-                  "slack fC",float(m["early"]),float(m["restart"]))
+                  "slack fC",m["early"],m["restart"])
             records.append(dict(cap=cap,w=str(w),observe=t,precharge=p,
                                 margins={k:str(v) for k,v in m.items()}))
     Path("results/clocks.json").write_text(json.dumps(records,indent=2)+"\n")

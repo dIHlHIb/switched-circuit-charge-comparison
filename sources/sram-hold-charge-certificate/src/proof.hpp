@@ -155,6 +155,6 @@ bool audit(const Chart& g,const Set& p,double b,bool verbose=true){
         }else maxrate=max(maxrate,rate);
     }
  }
- if(verbose)printf("certificate %.10g faces %d kept %d xmax %.7g %.7g max_rate %.8g\n",b,m,cnt,x,y,maxrate);
+ if(verbose)printf("certificate %.10g faces %d kept %d xmax %a %a max_rate %a\n",b,m,cnt,x,y,maxrate);
  return true;
 }

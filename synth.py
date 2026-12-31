@@ -25,7 +25,7 @@ def solve(d,cache):
     out=[]
     assert d['cases'] and type(d['step'])==int and d['step']>0
     for nodes,seq,loads,charts,margin,start,B,leak in setup(d,cache):
-        print(f"load {loads} fF, inverse slack >= {margin/S:.5f} fF",flush=True)
+        print(f"load {loads} fF, inverse slack >= {margin}/{S} fF",flush=True)
         floors=[[min(row[i] for _,_,row in table)+leak[i] for i in range(len(B))] for table in charts]
         scenarios={}
         for label,phases in d["cases"].items():

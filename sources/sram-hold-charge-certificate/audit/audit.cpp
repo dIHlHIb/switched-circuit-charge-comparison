@@ -37,5 +37,5 @@ int main(int c,char**v){if(c<3){puts("usage: audit prefix B [factor]");return 2;
     if(Q.empty()){L s[2]={p.a?fabsl(g.p[q].a/(L)p.a):0,p.b?fabsl(g.p[q].b/(L)p.b):0};for(L c:s)Q.push_back({c,link(p,g.p[q],c)*(1+1e-12L)+e});}
     for(auto&u:Q)if(lo[q]-g.p[q].k>u.first*(hi[j]-p.k)+g.B*u.second+e){ex=true;break;}}
    if(ex)byLink++;else fail++;}}
- printf("AUDIT allowance %.0Lg V %.4g offsets %.4g B %.9g faces %d kept %ld contacts %ld drift %ld (worst %.3Lg) link %ld FAIL %ld start %d slack %.3Lg box x0 [%g,%g] x1 [%g,%g]\n",e,g.V,g.w,g.B,m,kept,contact,byDrift,worst,byLink,fail,ok,startSlack,mn[0],mx[0],mn[1],mx[1]);
+ printf("AUDIT allowance %.0Lg V %.4g offsets %.4g B %.9g faces %d kept %ld contacts %ld drift %ld (worst %La) link %ld FAIL %ld start %d slack %La box x0 [%a,%a] x1 [%a,%a]\n",e,g.V,g.w,g.B,m,kept,contact,byDrift,worst,byLink,fail,ok,startSlack,mn[0],mx[0],mn[1],mx[1]);
  return fail==0&&ok&&kept>0?0:1;}

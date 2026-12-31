@@ -106,4 +106,14 @@ def verify(d,cert,prefix=None):
     return steps,envelopes
 
 if __name__=="__main__":
-    verify(*(json.loads(Path(x).read_text()) for x in sys.argv[1:3]),prefix=sys.argv[3] if len(sys.argv)>3 else None)
+    case = json.loads(Path(sys.argv[1]).read_text())
+    _, envelopes = verify(case, json.loads(Path(sys.argv[2]).read_text()),
+                          prefix=sys.argv[3] if len(sys.argv)>3 else None)
+    if Path(sys.argv[1]).name == "fast.json":
+        targets = {"00": (935,1150), "01": (-50,265), "10": (-50,265), "11": (-50,60)}
+        assert targets.keys() == case["cases"].keys()
+        for label,(lo,hi) in targets.items():
+            phase = case["cases"][label][0]
+            assert phase["observe"] == [16,50] and phase["duration"] == 50
+            a,b = envelopes[label,0,"out"]
+            assert lo <= a <= b <= hi, ("evaluation envelope",label,a,b)

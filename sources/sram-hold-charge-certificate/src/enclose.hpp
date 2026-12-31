@@ -198,7 +198,7 @@ struct Grid:Law{
                 }
             }
         }
-        printf("grid %d tiles %d invalid %d unsupported %d minSlack %.8g init %.8g %.8g offsets %.8g\n",n,n*n,bad,misses,minD,initial[0].mag(),initial[1].mag(),W.hi);
+        printf("grid %d tiles %d invalid %d unsupported %d minSlack %a init %a %a offsets %a\n",n,n*n,bad,misses,minD,initial[0].mag(),initial[1].mag(),W.hi);
         stats("grid");
     }
 };

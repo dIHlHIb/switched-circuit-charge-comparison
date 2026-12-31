@@ -2,7 +2,7 @@
 
 **dIHlHIb** · [Paper](PAPER.md)
 
-**A two-input dynamic NOR can repeat every 89 ps under a 45 nm transistor law, if its clock and data edges are ideal steps.** It evaluates for 50 ps and precharges for 39 ps. From 16 to 50 ps the output is at least 935 mV when both inputs are low and at most 265 mV when either is high. This holds for every load from 12 to 16 fF, every fixed gate shift within ±30 mV and every disturbance within the budget below.
+**A two-input dynamic NOR can repeat every 89 ps under a 45 nm transistor law, if its clock and data edges are ideal steps.** It evaluates for 50 ps and precharges for 39 ps. From 16 ps through the pre-switch limit at 50 ps the output is at least 935 mV when both inputs are low and at most 265 mV when either is high. This holds for every load from 12 to 16 fF, every fixed gate shift within ±30 mV and every disturbance within the budget below.
 
 The bound comes from a theorem that also covers two earlier results, derived again here:
 
@@ -22,7 +22,7 @@ The bound comes from a theorem that also covers two earlier results, derived aga
 | Coverage, resets, voltage claims | Exact integers in Python, not Lean |
 | Link between circuit and theorem, exponential memories | On paper |
 
-No Lean theorem mentions a circuit. The 8,549 integer lines in `Tables.lean` only re-add sums from the programs and add no strength to the theorem. `Boundary.lean` shows this.
+No Lean theorem mentions a circuit. The integer sums in `Tables.lean` do not identify the circuit tiles. Even one zero sum suffices for drift rows once their inequalities are supplied. `Boundary.lean` shows this.
 
 A separate simulator with its own device equations ran 15,512 allowed NOR traces, most of them adversarial, and broke no bound. The worst outputs it found were 972 mV and 200 mV.
 

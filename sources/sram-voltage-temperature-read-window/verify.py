@@ -106,6 +106,12 @@ def slacks(d,k,cap,w,sense=150,precharge=50,degree=31):
         F('5.39')-up*(idle*d['idleDraw']+k*d['recDraw']),
         F('.01')*cmin-b-k*d['recCost'],
         F('.003')*cmin-settle], strict=True))
+def minimum_text(x):
+    from decimal import Decimal, ROUND_FLOOR, localcontext
+    with localcontext() as ctx:
+        ctx.prec, ctx.rounding = 8, ROUND_FLOOR
+        return str(Decimal(x.numerator) / x.denominator)
+
 def table(d):
     limits(d)
     for w in [F(0),F('.1')]:
@@ -116,7 +122,7 @@ def table(d):
                 assert min(r.values()) > 0
                 by_count.append(r)
             print(f'w={w} cap={cap} mA    '+'  '.join(
-                f'{key}={float(min(case[key] for case in by_count)):.8g}' for key in LABELS))
+                f'{key}={minimum_text(min(case[key] for case in by_count))}' for key in LABELS))
 def audit(root):
     paths = list(root.glob('*.txt'))
     keys = {tuple(map(int,p.stem.split('_'))):p for p in paths}
