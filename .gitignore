@@ -1,0 +1,9 @@
+build/
+results/domino.*
+results/latch.*
+results/hold.faces
+results/*.duties
+results/*.steps
+__pycache__/
+*.pm
+params.inc
